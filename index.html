@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notion API 使い方ガイド</title>
+  <link rel="stylesheet" href="styles-site.css">
+</head>
+<body>
+  <header>
+    <h1>Notion API 使い方ガイド</h1>
+    <p>このページでは、Notionのインテグレーション作成からページ接続方法、chrome拡張機能を利用するための手順を解説します。
+    </p>
+  </header>
+
+  <!-- 目次 -->
+  <nav>
+    <h2>目次</h2>
+    <ul>
+      <li><a href="#step1">STEP1: インテグレーションを作成する</a></li>
+      <li><a href="#step2">STEP2: 自分のページと接続する</a></li>
+      <li><a href="#step3">STEP3: サンプルコードの確認</a></li>
+    </ul>
+  </nav>
+
+  <!-- STEP1 -->
+  <section id="step1">
+    <h2>STEP1: インテグレーションを作成する</h2>
+    <p>まずはNotionの「設定とメンバー」からインテグレーションを作成します。</p>
+    <img src="images/image1.png" alt="インテグレーション作成画面" width="600">
+    <ol>
+      <li>Notionにログイン</li>
+      <li>「設定とメンバー」 → 「インテグレーション」 → 「新規作成」</li>
+      <li>名前や権限を設定して作成</li>
+      <li>生成された「シークレットトークン」を控えておく</li>
+    </ol>
+  </section>
+
+  <!-- STEP2 -->
+  <section id="step2">
+    <h2>STEP2: 自分のページと接続する</h2>
+    <p>作成したインテグレーションを、接続したいページに追加します。</p>
+    <ol>
+      <li>ページ右上の「共有」ボタンをクリック</li>
+      <li>「インテグレーションを招待」から作成したインテグレーションを選択</li>
+      <li>アクセス権を付与</li>
+    </ol>
+  </section>
+
+  <!-- STEP3 -->
+  <section id="step3">
+    <h2>STEP3: サンプルコードの確認</h2>
+    <p>作成したインテグレーションを使ってAPIを呼び出すサンプルです。</p>
+    <pre><code>
+curl -X POST 'https://api.notion.com/v1/pages' \
+  -H 'Authorization: Bearer <YOUR_INTEGRATION_TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -H 'Notion-Version: 2022-06-28' \
+  -d '{
+        "parent": { "database_id": "<DATABASE_ID>" },
+        "properties": { "Name": { "title": [{ "text": { "content": "サンプル" } }] } }
+      }'
+    </code></pre>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Notion API Guide</p>
+  </footer>
+</body>
+</html>
