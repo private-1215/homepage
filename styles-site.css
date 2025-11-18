@@ -1,3 +1,133 @@
-body{
-    color: black;
-}
+/* 全体 */
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: #eee;
+    color: #333;
+  }
+  
+  /* ヘッダー */
+  header {
+    text-align: center;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* コンテナ */
+  .container {
+    display: flex;
+    max-width: 1000px;  /* 中央幅 */
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    position: relative;
+  }
+  
+  /* 目次 */
+  .sidebar {
+    width: auto;
+    background-color: #f0f0f0;
+    padding: 20px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 195px;
+    left: calc 50%;
+    height: calc 100vh;
+    overflow-y: auto;
+  }
+  
+  /* 目次リンク */
+  .sidebar h2 {
+    margin-top: 0;
+    color: #333;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  .sidebar a {
+    text-decoration: none;
+    color: #0077cc;
+  }
+  
+  .sidebar a.active {
+    font-weight: bold;
+    color: #ff0000;
+  }
+  
+  .sidebar a:hover {
+    text-decoration: underline;
+  }
+  
+  /* 本文 */
+  .content {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    max-width: 760px;
+    margin-left: 240px; 
+  }
+  
+  /* 見出し */
+  .content h2 {
+    color: #222;
+    margin-top: 40px;
+  }
+  
+  /* 文章・リスト */
+  .content p, .content li {
+    color: #333;
+  }
+  
+  /* 画像 */
+  .left-image {
+    display: block;
+    margin: 10px 0 20px 0;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #dadada;
+    border-radius: 5px;
+  }
+  
+  /* フッター */
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    margin-top: 20px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* レスポンシブ対応 */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+  
+    .sidebar {
+      position: relative; /* 固定解除 */
+      width: 100%;
+      margin-bottom: 20px;
+      top: auto;
+      left: auto;
+      height: auto;
+    }
+  
+    .content {
+      max-width: 100%;
+      margin-left: 0; /* 余白解除 */
+    }
+  }
+  .note-box {
+    background-color: #fff5d1; /* 薄い黄色 */
+    border-left: 4px solid #ff9900; /* 左線で強調 */
+    padding: 12px 15px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  

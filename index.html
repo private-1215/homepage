@@ -3,68 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notion API 使い方ガイド</title>
+  <title>Notion インテグレーション取得・接続方法</title>
   <link rel="stylesheet" href="styles-site.css">
 </head>
 <body>
   <header>
-    <h1>Notion API 使い方ガイド</h1>
-    <p>このページでは、Notionのインテグレーション作成からページ接続方法、chrome拡張機能を利用するための手順を解説します。
-    </p>
+    <h1>Notion インテグレーション取得・接続方法</h1>
+    <p>このページでは、Notionのインテグレーション作成からページ接続、Chrome拡張機能との連携までの流れを解説します。</p>
   </header>
 
-  <!-- 目次 -->
-  <nav>
-    <h2>目次</h2>
-    <ul>
-      <li><a href="#step1">STEP1: インテグレーションを作成する</a></li>
-      <li><a href="#step2">STEP2: 自分のページと接続する</a></li>
-      <li><a href="#step3">STEP3: サンプルコードの確認</a></li>
-    </ul>
-  </nav>
+  <div class="container">
+    <!-- 目次 -->
+    <nav class="sidebar">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#integration">インテグレーション作成方法</a></li>
+        <li><a href="#connect">Notionページ接続方法</a></li>
+        <li><a href="#chrome">Chrome拡張機能接続方法</a></li>
+      </ul>
+    </nav>
 
-  <!-- STEP1 -->
-  <section id="step1">
-    <h2>STEP1: インテグレーションを作成する</h2>
-    <p>まずはNotionの「設定とメンバー」からインテグレーションを作成します。</p>
-    <img src="images/image1.png" alt="インテグレーション作成画面" width="600">
-    <ol>
-      <li>Notionにログイン</li>
-      <li>「設定とメンバー」 → 「インテグレーション」 → 「新規作成」</li>
-      <li>名前や権限を設定して作成</li>
-      <li>生成された「シークレットトークン」を控えておく</li>
-    </ol>
-  </section>
+    <!-- 本文 -->
+    <main class="content">
+      <!-- インテグレーション作成 -->
+      <section id="integration">
+        <h2>インテグレーション作成方法</h2>
+        <p>インテグレーションは<a href="https://www.notion.so/profile/integrations" target="_blank" class="bookmark-card">インテグレーション作成ページ</a>から作成できます。</p>
+        <ol>
+          <li>
+            <strong>インテグレーションを作成</strong>
+            <p>ログイン後、「新しいインテグレーション」をクリックします。</p>
+            <img src="images/image1.png" alt="インテグレーション作成画面" class="left-image">
+          </li>
+          <li>
+            <strong>基本情報を入力</strong>
+            <p>以下の情報を入力して「保存」をクリックします：</p>
+            <ul>
+              <li>インテグレーション名：任意の名前（例：拡張機能用インテグレーション）</li>
+              <li>関連ワークスペース：接続したいページがあるワークスペースを選択</li>
+              <li>種類（内部/外部）：基本的に内部でOK/li>
+            </ul>
+            <p>今回は拡張機能用として「拡張機能用インテグレーション」という名前を付けました。</p>
+            <img src="images/image2.png" alt="基本情報入力画面" class="left-image">
+          </li>
+          <li>
+            <strong>作成完了</strong>
+            <p>作成が完了すると「内部インテグレーションシークレット」が表示されます。これがインテグレーショントークンです。</p>
+            <img src="images/image3.png" alt="インテグレーション画面" class="left-image">
+          </li>
+        </ol>
+        <p class="note-box"><strong>⚠️注意：</strong> トークンは外部に流出するとNotionの操作が可能になるため、安全に保管してください。</p>
+      </section>
 
-  <!-- STEP2 -->
-  <section id="step2">
-    <h2>STEP2: 自分のページと接続する</h2>
-    <p>作成したインテグレーションを、接続したいページに追加します。</p>
-    <ol>
-      <li>ページ右上の「共有」ボタンをクリック</li>
-      <li>「インテグレーションを招待」から作成したインテグレーションを選択</li>
-      <li>アクセス権を付与</li>
-    </ol>
-  </section>
+      <!-- Notionページ接続 -->
+      <section id="connect">
+        <h2>Notionページ接続方法</h2>
+        <p>作成したインテグレーションを、自分のワークスペース内のページに接続します。</p>
+        <p>こちらの<a href="https://www.notion.com/ja" target="_blank">Notion公式ページ</a>からNotionへ移動できます。</p>
+        <ol>
+          <li>
+            <strong>ページを開く</strong>
+            <p>接続したいページの右上の三点リーダーをクリックします。</p>
+            <img src="images/image4.png" alt="ページメニュー" class="left-image">
+          </li>
+          <li>
+            <strong>インテグレーションを接続</strong>
+            <p>「接続」を選択するとモーダルが表示されます。</p>
+            <img src="images/image5.png" alt="インテグレーション接続画面" class="left-image">
+            <p>検索ボックスに作成したインテグレーション名を入力し、選択してください。</p>
+            <img src="images/image6.png" alt="インテグレーション接続画面" class="left-image">
+            <p>認証画面が出たら「はい」を押すと接続完了です。</p>
+            <img src="images/image11.png" alt="インテグレーション接続画面" class="left-image">
+            <p>接続されているのがわかると思います。</p>
+            <img src="images/image7.png" alt="インテグレーション接続画面" class="left-image">
+          </li>
+        </ol>
+      </section>
 
-  <!-- STEP3 -->
-  <section id="step3">
-    <h2>STEP3: サンプルコードの確認</h2>
-    <p>作成したインテグレーションを使ってAPIを呼び出すサンプルです。</p>
-    <pre><code>
-curl -X POST 'https://api.notion.com/v1/pages' \
-  -H 'Authorization: Bearer <YOUR_INTEGRATION_TOKEN>' \
-  -H 'Content-Type: application/json' \
-  -H 'Notion-Version: 2022-06-28' \
-  -d '{
-        "parent": { "database_id": "<DATABASE_ID>" },
-        "properties": { "Name": { "title": [{ "text": { "content": "サンプル" } }] } }
-      }'
-    </code></pre>
-  </section>
-
-  <footer>
-    <p>&copy; 2025 Notion API Guide</p>
-  </footer>
+      <!-- Chrome拡張機能接続 -->
+      <section id="chrome">
+        <h2>Chrome拡張機能接続方法</h2>
+        <ol>
+          <li>
+            <strong>インテグレーショントークンを取得</strong>
+            <p>作成したインテグレーショントークンをコピーします。ページ右上メニュー → 「接続」 → 「コネクトを管理」で、対象インテグレーションの三点リーダー（・・・）をクリックし「トークンをコピーする」を選択してください。これでインテグレーシトークンがコピーされました。</p>
+            <img src="images/image8.png" alt="トークンコピー画面" class="left-image">
+          </li>
+          <li>
+            <strong>インテグレーショントークンを拡張機能に入力</strong>
+            <p>Chrome拡張機能のアイコンをクリックします。</p>
+            <img src="images/image9.png" alt="拡張機能アイコン" class="left-image">
+            <p>表示されたモーダルにコピーしたトークンを貼り付け、「保存」をクリックします。</p>
+            <img src="images/image10.png" alt="拡張機能トークン入力" class="left-image">
+          </li>
+        </ol>
+      <aside class="note-box">
+        <div>
+          <strong>⚠️ 注意：拡張機能を利用するにあたって</strong>
+        </div>
+        <ul>
+          <li>インテグレーションを接続したページでのみ拡張機能が使用可能です。</li>
+          <li>トークンが正しくない場合は動作しません。</li>
+        </ul>
+      </aside>
+      </section>
+    </main>
+  </div>
 </body>
+<script src="script.js"></script>
 </html>
